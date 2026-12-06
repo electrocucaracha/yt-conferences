@@ -1,0 +1,24 @@
+# SPDX-license-identifier: Apache-2.0
+##############################################################################
+# Copyright (c) 2026
+# All rights reserved. This program and the accompanying materials
+# are made available under the terms of the Apache License, Version 2.0
+# which accompanies this distribution, and is available at
+# http://www.apache.org/licenses/LICENSE-2.0
+##############################################################################
+name: Lint Code Base
+# yamllint disable-line rule:truthy
+on:
+  push:
+  pull_request:
+permissions: read-all
+jobs:
+  check-super-linter:
+    name: Check syntax (super-linter)
+    permissions:
+      contents: read
+      models: read
+      issues: write
+    uses: electrocucaracha/gh-workflows/.github/workflows/linter.yml@0d2d32092365e7aeb82c1bce84ce9dfeb7752a68 # v14.1.6
+    secrets:
+      COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
