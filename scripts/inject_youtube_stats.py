@@ -49,8 +49,7 @@ def stats_markup(stats: dict[str, int]) -> str:
         if key in stats
     )
     return (
-        '<dl class="kiso-youtube-stats" aria-label="YouTube statistics">'
-        f"{items}</dl>"
+        f'<dl class="kiso-youtube-stats" aria-label="YouTube statistics">{items}</dl>'
     )
 
 
