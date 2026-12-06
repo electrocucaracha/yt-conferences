@@ -9,6 +9,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.3.1] - 2026-12-05
+
+### Changed
+
+- Streamlined codebase linting across multiple languages by introducing a centralized and reusable linter configuration system via Super-Linter. [8778d5bb](https://github.com/electrocucaracha/yt-conferences/commit/8778d5bbb076c343d9ee357aed68b329d8feb3eb)
+
+## [9.3.0] - 2026-12-05
+
+### Added
+
+- Enabled reliable artifact access for deployments by introducing a delay to account for intermittent propagation delays in GitHub Actions. [d327bf5f](https://github.com/electrocucaracha/yt-conferences/commit/d327bf5f51d2989799820b318262399836ff7aab)
+
+## [9.2.0] - 2026-12-05
+
+### Added
+
+- Automated version management for managed dependencies is now enabled, running every Friday and on manual triggers to securely update dependencies with controlled permissions and concurrency. [9ade0a9c](https://github.com/electrocucaracha/yt-conferences/commit/9ade0a9c1f58c9960c7e8b156bd37eb4be27860c)
+
+## [9.1.0] - 2026-12-05
+
+### Added
+
+- Automated code style, consistency, and linting checks are now enabled through a pre-commit configuration file that includes hooks for trailing whitespace removal, YAML validation, shell script linting, Markdown linting, YAML formatting, spell checking, and uv lockfile consistency, as well as an AI-assisted commit message hook to standardize messages. [03b91a5d](https://github.com/electrocucaracha/yt-conferences/commit/03b91a5d4dd3ea3f33ccfd22edd4cb75b4df7385)
+
+## [9.0.1] - 2026-12-05
+
+### Changed
+
+- Simplified the construction of the YouTube statistics display, now rendering the dl element in a single formatted string for improved readability and reduced markup inconsistencies. [128acdac](https://github.com/electrocucaracha/yt-conferences/commit/128acdac6dc714f97e6acc8d7fde1d0897d8afbb)
+
+## [9.0.0] - 2026-11-23
+
+### Removed
+
+- Simplified the OpenInfra Summit Europe 2025 documentation by removing an unnecessary empty line above the heading for improved Markdown consistency. [7d48e997](https://github.com/electrocucaracha/yt-conferences/commit/7d48e997e62ddb2bf78f7ba9d99b112355b253de)
+
+## [8.2.0] - 2026-11-23
+
+### Added
+
+- Enabled injection of YouTube statistics into the site build, including views, likes, and subscriber counts, which are now visibly styled and consistently available across the site. [6bea3e99](https://github.com/electrocucaracha/yt-conferences/commit/6bea3e993513aea0d330c5b133b1d7359d2fb688)
+
+## [8.1.0] - 2026-11-23
+
+### Added
+
+- Enabled flexible summarization workflows with the introduction of new Makefile targets that accept an optional COLLECTION environment variable and strip Jekyll-style frontmatter from playlist index.md files. [e1917d52](https://github.com/electrocucaracha/yt-conferences/commit/e1917d52327cfc8d00a2762560108c623741af70)
+
+## [8.0.0] - 2026-11-23
+
+### Removed
+
+- Simplified the OpenInfra Summit Europe 2025 index page by removing unnecessary front matter, making the file more suitable for platforms without YAML support without introducing any breaking behavior or migration requirements. [530c350a](https://github.com/electrocucaracha/yt-conferences/commit/530c350ac5aa08281484a1578a0b0d0ef59b6bf7)
+
+## [7.2.0] - 2026-11-22
+
+### Added
+
+- Enabled comprehensive historical context for recent developments by documenting new features, removals, and changes for versions 6.0.0 through 7.1.0, including expanded session summaries for OpenInfra Summit Europe 2025, YouTube engagement tracking, and PyCon US 2024/2025 documentation improvements. [8757a03e](https://github.com/electrocucaracha/yt-conferences/commit/8757a03efae0e59c7291da962caa2dcc94d63d9d)
+
 ## [7.1.0] - 2026-11-22
 
 ### Added
