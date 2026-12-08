@@ -18,6 +18,7 @@ okf_version: "0.2"
 - [Kubecon Cloudnativecon Europe 2025 (372 notes)](kubecon-cloudnativecon-europe-2025/index.md) - Topic collection
 - [Kubecon Cloudnativecon Europe 2026 (397 notes)](kubecon-cloudnativecon-europe-2026/index.md) - Topic collection
 - [Kubecon Cloudnativecon North America 2025 (343 notes)](kubecon-cloudnativecon-north-america-2025/index.md) - Topic collection
+- [KubeCon + CloudNativeCon North America 2026 (387 notes)](kubecon-cloudnativecon-north-america-2026/index.md) - Topic collection
 - [Large Language Models Llms (17 notes)](large-language-models-llms/index.md) - Topic collection
 - [Maintainer Summit 2025 - Europe (20 notes)](maintainer-summit-2025-europe/index.md) - Topic collection
 - [Maintainer Summit 2025 - NA (21 notes)](maintainer-summit-2025-na/index.md) - Topic collection
