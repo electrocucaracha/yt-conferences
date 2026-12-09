@@ -1,12 +1,3 @@
----
-layout: default
-title: KubeCon + CloudNativeCon North America 2026
-has_children: true
-nav_order: 11
-okf_version: "0.2"
-resource: "https://www.youtube.com/playlist?list=PLTr_Dw92PnXU"
----
-
 # KubeCon + CloudNativeCon North America 2026
 
 ## Executive Overview
