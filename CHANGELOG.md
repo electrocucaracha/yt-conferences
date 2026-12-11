@@ -9,6 +9,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [10.0.1] - 2026-12-11
+
+### Changed
+
+- Repository ignore rules were extended so locally generated dependency directories and package metadata files no longer appear in status or get committed. [2f50638d](https://github.com/electrocucaracha/yt-conferences/commit/2f50638dbeca92c9315ceebdd8bd76d9956a4255)
+
+## [10.0.0] - 2026-12-08
+
+### Removed
+
+- Retired the unused legacy metadata block from the 20 [d8e27c48](https://github.com/electrocucaracha/yt-conferences/commit/d8e27c48aad996ca95b64e0629a9ab145eb970ad)
+
+## [9.6.0] - 2026-12-07
+
+### Added
+
+- Introduced a new conference documentation collection covering roughly 387 KubeCon + CloudNativeCon North America 2026 sessions, with a linked index and consistently structured notes spanning Kubernetes infrastructure, AI and agentic workloads, security and compliance, observability, platform engineering, and multi-cluster management, all discoverable from the top-level [4685f2dd](https://github.com/electrocucaracha/yt-conferences/commit/4685f2ddcb1c6d9f5715baa0f39882b846da4bbe)
+
+## [9.5.0] - 2026-12-05
+
+### Added
+
+- Introduce a documentation linting configuration [0dca6f3e](https://github.com/electrocucaracha/yt-conferences/commit/0dca6f3e45bf816a32eec3c49eb7cc4d10776557)
+
+## [9.4.0] - 2026-12-05
+
+### Added
+
+- Backfilled release history covering versions 7.2.0 through 9.3.1 so maintainers and users can trace how the project evolved. [b59652fd](https://github.com/electrocucaracha/yt-conferences/commit/b59652fdfefc439ba60d298ef25693cf888b80eb)
+
 ## [9.3.1] - 2026-12-05
 
 ### Changed
