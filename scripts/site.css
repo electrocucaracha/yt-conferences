@@ -179,6 +179,19 @@ main > section a {
   line-height: 1.8;
 }
 
+.kiso-content ul,
+.kiso-content ol {
+  padding-inline-start: 1.5rem;
+}
+
+.kiso-content li {
+  padding-inline-start: 0.25rem;
+}
+
+.kiso-content li + li {
+  margin-top: 0.35rem;
+}
+
 .kiso-content img {
   max-width: 100%;
   height: auto;

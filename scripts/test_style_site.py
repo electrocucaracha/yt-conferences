@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from style_site import PAGE_NAVIGATION, collection_navigation, embed_videos
+from style_site import PAGE_NAVIGATION, collection_navigation, embed_videos, style_site
 
 
 class PageNavigationTests(unittest.TestCase):
@@ -93,6 +93,34 @@ class VideoPlayerTests(unittest.TestCase):
         ):
             with self.subTest(html=html):
                 self.assertEqual(embed_videos(html), html)
+
+
+class SiteStylingTests(unittest.TestCase):
+    """Check stylesheet application on generated Kiso assets."""
+
+    def test_custom_styles_are_applied_once(self) -> None:
+        """Apply the shared stylesheet idempotently and generate the LLM guide."""
+        with TemporaryDirectory() as directory:
+            destination = Path(directory)
+            css_directory = destination / "assets/css"
+            css_directory.mkdir(parents=True)
+            stylesheet = css_directory / "application.css"
+            stylesheet.write_text("/* Kiso styles */", encoding="utf-8")
+            (destination / "index.html").write_text(
+                '<link rel="describedby" href="https://example.com/llms.txt">',
+                encoding="utf-8",
+            )
+            (destination / "search-index.json").write_text(
+                '{"documents":[]}', encoding="utf-8"
+            )
+
+            style_site(destination)
+            style_site(destination)
+
+            css = stylesheet.read_text(encoding="utf-8")
+            self.assertEqual(css.count("/* Conference Knowledge stylesheet */"), 1)
+            self.assertIn("padding-inline-start: 1.5rem;", css)
+            self.assertTrue((destination / "llms.txt").is_file())
 
 
 if __name__ == "__main__":

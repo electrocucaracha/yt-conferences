@@ -1,11 +1,10 @@
-"""Add YouTube statistics and template styles to a Kiso site build."""
+"""Add YouTube statistics to a Kiso site build."""
 
 import argparse
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKER = "\n/* YouTube knowledge template stylesheet */\n"
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.DOTALL)
 STATS_BLOCK = re.compile(
     r"^youtube_stats:[ \t]*\r?\n((?:[ \t]+[^\r\n]*\r?\n?)*)", re.MULTILINE
@@ -53,13 +52,8 @@ def stats_markup(stats: dict[str, int]) -> str:
     )
 
 
-def style_site(source: Path, destination: Path) -> None:
-    """Add stats from Markdown notes and append the stylesheet to a Kiso build."""
-    stylesheet = destination / "assets/css/application.css"
-    original = stylesheet.read_text(encoding="utf-8").partition(MARKER)[0]
-    custom = (ROOT / "scripts/site.css").read_text(encoding="utf-8")
-    stylesheet.write_text(original + MARKER + custom, encoding="utf-8")
-
+def inject_stats(source: Path, destination: Path) -> None:
+    """Add statistics from Markdown notes to a Kiso build."""
     for markdown in source.rglob("*.md"):
         stats = youtube_stats(markdown.read_text(encoding="utf-8"))
         if not stats:
@@ -78,4 +72,4 @@ def style_site(source: Path, destination: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="Kiso build output directory")
-    style_site(ROOT / "docs", parser.parse_args().destination)
+    inject_stats(ROOT / "docs", parser.parse_args().destination)

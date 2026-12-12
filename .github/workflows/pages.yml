@@ -31,12 +31,12 @@ jobs:
           source: docs
           destination: public
       - name: Style portal
-        run: python scripts/inject_youtube_stats.py public
+        run: |
+          python scripts/inject_youtube_stats.py public
+          python scripts/style_site.py public
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public
-      - name: Wait for artifact availability
-        run: sleep 10
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
