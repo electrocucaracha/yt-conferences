@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/electrocucaracha/yt-summarizer-template",
-  "commit": "d1be5339388512cd0b0a75e4c165fdea635a3bbc",
+  "commit": "2fd7a8abc2a6b4bf20bfb773c85f5ea2d10c0306",
   "checkout": null,
   "context": {
     "cookiecutter": {
@@ -18,7 +18,7 @@
       "template_url": "https://github.com/electrocucaracha/yt-summarizer-template",
       "_copy_without_render": ["scripts/*"],
       "_template": "https://github.com/electrocucaracha/yt-summarizer-template",
-      "_commit": "d1be5339388512cd0b0a75e4c165fdea635a3bbc"
+      "_commit": "2fd7a8abc2a6b4bf20bfb773c85f5ea2d10c0306"
     }
   },
   "directory": null

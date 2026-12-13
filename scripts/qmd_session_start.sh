@@ -1,7 +1,8 @@
 #!/bin/bash
 # Refresh the QMD semantic search index at the start of a Copilot coding session.
 #
-# This hook ensures the knowledge base index is up-to-date before Copilot begins.
+# This hook ensures the knowledge base index and embeddings are up-to-date
+# before Copilot begins.
 # If the index is stale (you've edited concept documents since last indexing),
 # this refresh brings it current for accurate semantic search results.
 #
@@ -16,7 +17,7 @@
 set -euo pipefail
 
 #######################################
-# @description Refresh the QMD index at session start, reporting success or issues.
+# @description Refresh the QMD index and embeddings at session start.
 # @noargs
 # @stdout JSON context describing the refresh result.
 # @exitcode 0 Always, including when QMD is unavailable or refresh fails (non-blocking).
@@ -39,12 +40,13 @@ main() {
 
 	export QMD_FORCE_CPU="${QMD_FORCE_CPU:-1}"
 
-	if qmd update >/dev/null 2>&1; then
+	if qmd update >/dev/null 2>&1 &&
+		qmd embed -c "${QMD_COLLECTION:-yt-conferences}" >/dev/null 2>&1; then
 		printf '%s\n' \
-			'{"additionalContext":"QMD index refreshed for the docs knowledge bundle."}'
+			'{"additionalContext":"QMD index and embeddings refreshed for the docs knowledge bundle."}'
 	else
 		printf '%s\n' \
-			'{"additionalContext":"QMD index refresh failed; continue with caution because search results may be stale."}'
+			'{"additionalContext":"QMD index or embedding refresh failed; continue with caution because search results may be stale."}'
 	fi
 }
 
